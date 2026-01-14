@@ -1,0 +1,75 @@
+->Salting in c is adding salt(123) in the password user give to protect it from leaking company adds these salt to keep them safe
+#include <stdio.h>
+void salting (char password[]);
+int main() {
+     char password[100];
+     scanf("%s",&password); 
+     salting(password);
+    return 0;
+}
+void salting (char password[]){
+    char salt[]="123";
+    char new[100];
+    strcpy(new,password);
+    strcat(new,salt);
+    puts(new);
+} output:-bts_123
+
+->SLICING:- It is returning string from specified range
+#include <stdio.h>
+void slice(char str[],int n,int m);
+int main() {
+    char str[]="jack and jill";
+    slice(str,5,7);
+    return 0;
+}
+void slice(char str[],int n,int m){
+    char newstr[100];
+    int j=0;
+    for(int i=n;i<=m;i++,j++){
+        newstr[j]=str[i];//here we have to append it(change the oldstring)
+    }
+    newstr[j]='\0';//to stop the string
+    puts(newstr); 
+} 
+OUTPUT:- and
+
+->VOWELS CHECKING
+#include <stdio.h>
+int count(char str[]);
+int main() {
+    char str[100];
+    printf("enter string :");
+    scanf("%s",&str);
+    printf("vowels are :%d",count(str));
+    return 0;
+}
+int count(char str[]){
+    int count=0;
+    for(int i=0;str[i]!='\0';i++){
+        if(str[i]=='a'||str[i]=='e'||str[i]=='i'||str[i]=='o'||str[i]=='u'){
+            count++;
+        }
+    }
+    return count;
+}
+
+->TO CHECK WHETHER CHARACTER IS PRESENT/NOT
+#include <stdio.h>
+void check(char str[],char ch);
+int main() {
+    char str[]="erenyeager";
+    char ch='y';
+    check(str,ch);
+    return 0;
+}
+void check(char str[],char ch){
+    for(int i=0;str[i]!='\0';i++){
+        if(str[i]==ch){
+        printf("yes");     
+        return;//this is to stop the iteration when the character is found
+        }
+    }
+    printf("no");
+}
+
